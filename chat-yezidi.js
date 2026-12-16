@@ -15,10 +15,21 @@ $("login-form").addEventListener("submit",async e=>{e.preventDefault();const {da
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();$("messages").replaceChildren();await setUser(null);});
 db.auth.onAuthStateChange((_event,session)=>{setUser(session?.user||null);});
 async function saveMessage(role,content){const {error}=await db.from("yezidi_chat_messages").insert({user_id:user.id,role,content});if(error)throw error;}
-async function loadHistory(){const box=$("messages");box.replaceChildren();const {data,error}=await db.from("yezidi_chat_messages").select("role,content,created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(150);if(error){status("chat-status","خطأ في تحميل المحادثة: "+error.message,true);return;}for(const m of data)addBubble(m.role,m.content);}
+async function loadHistory(){const box=$("messages");box.replaceChildren();const {data,error}=await db.from("yezidi_chat_messages").select("role,content,created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(150);if(error){status("chat-status","المحادثة تعمل، لكن تعذّر تحميل سجل الرسائل: "+error.message,true);return;}for(const m of data)addBubble(m.role,m.content);}
 async function loadDictionary(){const box=$("dictionary-list");box.replaceChildren();const {data,error}=await db.from("yezidi_dictionary").select("id,yezidi_word,meaning_yezidi").order("created_at",{ascending:false}).limit(300);if(error){box.textContent="خطأ في تحميل القاموس: "+error.message;return;}for(const w of data){const d=document.createElement("div");d.className="dictionary-item";const a=document.createElement("strong");a.textContent=w.yezidi_word;const b=document.createElement("p");b.textContent=w.meaning_yezidi;d.append(a,b);box.append(d);}if(!data.length)box.textContent="القاموس فارغ حالياً. أضف أول كلمة أعلاه.";}
-function answerFromDictionary(question,rows){const normalize=s=>s.normalize("NFC").trim();const q=normalize(question);const matches=rows.filter(w=>{const word=normalize(w.yezidi_word);return word.length>0&&(q.includes(word)||word.includes(q));}).slice(0,5);if(matches.length)return "𐺩𐺏𐺨𐺋𐺨\n\n"+matches.map(w=>w.yezidi_word+"\n"+w.meaning_yezidi).join("\n\n");return "لم أجد هذه الكلمة في قاموس Chat Yezidi بعد. أضف الكلمة وشرحها في قسم القاموس، ثم اسألني عنها مرة أخرى.";}
-$("chat-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const q=$("question").value.trim();if(!isYezidiOnly(q))return status("chat-status","الرجاء الكتابة باللغة الإيزيدية وبالخط الإيزيدي 𐺩𐺏𐺨𐺋𐺨 فقط.",true);busy=true;const btn=$("chat-form").querySelector("button");btn.disabled=true;$("question").value="";addBubble("user",q);try{await saveMessage("user",q);const {data,error}=await db.from("yezidi_dictionary").select("yezidi_word,meaning_yezidi").limit(1000);if(error)throw error;const answer=answerFromDictionary(q,data||[]);addBubble("assistant",answer);await saveMessage("assistant",answer);status("chat-status","تم حفظ المحادثة في حسابك.");}catch(err){status("chat-status","تعذّر حفظ الرسالة: "+err.message,true);}finally{busy=false;btn.disabled=false;}});
+$("chat-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(busy)return;const q=$("question").value.trim();
+ if(!isYezidiOnly(q))return status("chat-status","الرجاء الكتابة باللغة الإيزيدية وبالخط الإيزيدي 𐺩𐺏𐺨𐺋𐺨.",true);
+ busy=true;const btn=$("chat-form").querySelector("button");btn.disabled=true;$("question").value="";addBubble("user",q);
+ try{
+   const {data,error}=await db.functions.invoke("yezidi-chat",{body:{message:q}});
+   if(error)throw new Error(data?.error||error.message);if(data?.error)throw new Error(data.error);
+   const answer=data?.answer;if(!answer)throw new Error("لم يصل رد من المساعد.");addBubble("assistant",answer);
+   try{await saveMessage("user",q);await saveMessage("assistant",answer);status("chat-status","أجابك المساعد وحُفظت المحادثة.");}
+   catch(saveError){status("chat-status","وصل الرد بنجاح، لكن لم يُحفظ سجل المحادثة: "+saveError.message,true);}
+ }catch(err){status("chat-status","تعذّر الحصول على رد: "+err.message,true);}
+ finally{busy=false;btn.disabled=false;$("question").focus();}
+});
 $("word-form").addEventListener("submit",async e=>{e.preventDefault();const word=$("new-word").value.trim(),meaning=$("new-meaning").value.trim();if(!isYezidiOnly(word)||!isYezidiOnly(meaning))return status("word-status","اكتب الكلمة والشرح بالخط الإيزيدي فقط.",true);const {error}=await db.from("yezidi_dictionary").insert({yezidi_word:word,meaning_yezidi:meaning,created_by:user.id});if(error)return status("word-status",error.message,true);$("word-form").reset();status("word-status","تم حفظ الكلمة في القاموس المشترك لجميع الطلاب.");await loadDictionary();});
 document.addEventListener("DOMContentLoaded",boot);
 })();
