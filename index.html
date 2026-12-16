@@ -151,9 +151,36 @@
             <div id="quiz-result" style="margin-top: 20px; font-size: 18px; font-weight: bold;"></div>
         </div>
 
+
+        <section id="account-section" class="section account-section">
+          <div class="content-header"><button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button><h2>حساب الطالب والقاموس الشخصي</h2><p>سجّل الدخول لحفظ كلماتك الخاصة.</p></div>
+          <div id="account-auth" class="account-card">
+            <h3>تسجيل الدخول أو إنشاء حساب</h3>
+            <form id="account-auth-form">
+              <label for="account-email">البريد الإلكتروني</label><input id="account-email" type="email" autocomplete="email" required>
+              <label for="account-password">كلمة المرور</label><input id="account-password" type="password" autocomplete="current-password" minlength="6" required>
+              <div class="account-actions"><button class="btn" type="submit">تسجيل الدخول</button><button class="btn account-secondary" type="button" id="account-signup-btn">إنشاء حساب جديد</button></div>
+            </form><p id="account-auth-message" class="account-message" role="status"></p>
+          </div>
+          <div id="account-workspace" hidden>
+            <div class="account-card account-userbar"><span id="account-user-label"></span><button class="btn account-secondary" id="account-logout-btn" type="button">تسجيل الخروج</button></div>
+            <div class="account-card"><h3>أضف كلمة إلى قاموسك الشخصي</h3>
+              <form id="personal-word-form">
+                <label for="personal-word">الكلمة الإيزيدية</label><input id="personal-word" required maxlength="160">
+                <label for="personal-meaning">المعنى</label><input id="personal-meaning" required maxlength="300">
+                <label for="personal-pronunciation">النطق (اختياري)</label><input id="personal-pronunciation" maxlength="160">
+                <label for="personal-notes">ملاحظات (اختياري)</label><textarea id="personal-notes" rows="3" maxlength="2000"></textarea>
+                <button class="btn" type="submit">حفظ الكلمة</button>
+              </form><p id="personal-word-message" class="account-message" role="status"></p>
+            </div>
+            <div class="account-card"><h3>كلماتي المحفوظة</h3><div id="personal-words-list" class="personal-words-list"></div></div>
+            <div id="admin-words-panel" class="account-card" hidden><h3>لوحة المطوّر — كلمات جميع الطلاب</h3><p>هذه القائمة تظهر لحساب المدير فقط.</p><div id="admin-words-list" class="personal-words-list"></div></div>
+          </div>
+        </section>
     </div>
 
     <div class="bottom-nav">
+        <button class="nav-item" id="nav-account" onclick="openAccountSection()">👤 حسابي</button>
         <button class="nav-item active" id="nav-home" onclick="goToLevels()">
             <span class="nav-icon">🏠</span> 𐺡𐺀𐺠
         </button>
@@ -166,5 +193,8 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="account.css">
+    <script src="account.js"></script>
 </body>
 </html>
