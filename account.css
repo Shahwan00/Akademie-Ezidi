@@ -8,3 +8,5 @@
 .personal-word-item p{margin:5px 0;color:#c9d1d9;overflow-wrap:anywhere}.personal-word-item small{color:#8b949e}
 .personal-word-actions{display:flex;gap:8px;margin-top:8px}.personal-word-actions button{border:0;border-radius:6px;padding:7px 12px;color:#fff;background:#30363d;font:inherit}
 .personal-word-actions .delete-word{background:#8b2635}[hidden]{display:none!important}
+
+.saved-words-card{border:2px solid #238636;background:#111820}.saved-words-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.saved-words-heading h3{margin:0}.saved-words-count{margin:6px 0 0;color:#9da7b3;font-size:13px}.saved-words-card .personal-word-item{background:#0d1117}.saved-words-card{scroll-margin-top:18px}
