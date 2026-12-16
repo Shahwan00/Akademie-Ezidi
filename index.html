@@ -164,6 +164,7 @@
           </div>
           <div id="account-workspace" hidden>
             <div class="account-card account-userbar"><span id="account-user-label"></span><button class="btn account-secondary" id="account-logout-btn" type="button">تسجيل الخروج</button></div>
+            <div class="account-card saved-words-card"><div class="saved-words-heading"><div><h3>📚 كلماتي المحفوظة</h3><p id="personal-words-count" class="saved-words-count">جارٍ تحميل كلماتك...</p></div><button class="btn account-secondary" id="refresh-personal-words" type="button">تحديث القائمة ↻</button></div><div id="personal-words-list" class="personal-words-list" aria-live="polite"></div></div>
             <div class="account-card"><h3>أضف كلمة إلى قاموسك الشخصي</h3>
               <form id="personal-word-form">
                 <label for="personal-word">الكلمة الإيزيدية</label><input id="personal-word" required maxlength="160">
@@ -173,7 +174,7 @@
                 <button class="btn" type="submit">حفظ الكلمة</button>
               </form><p id="personal-word-message" class="account-message" role="status"></p>
             </div>
-            <div class="account-card saved-words-card"><div class="saved-words-heading"><div><h3>📚 كلماتي المحفوظة</h3><p id="personal-words-count" class="saved-words-count">جارٍ تحميل كلماتك...</p></div><button class="btn account-secondary" id="refresh-personal-words" type="button">تحديث القائمة ↻</button></div><div id="personal-words-list" class="personal-words-list" aria-live="polite"></div></div>
+            
             <div id="admin-words-panel" class="account-card" hidden><h3>لوحة المطوّر — كلمات جميع الطلاب</h3><p>هذه القائمة تظهر لحساب المدير فقط.</p><div id="admin-words-list" class="personal-words-list"></div></div>
           </div>
         </section>
