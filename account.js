@@ -67,8 +67,10 @@
   const seen=new Set();
   return rows.filter(w=>{
    // إخفاء النسخ المتطابقة فقط، مع إبقاء الكلمات المتشابهة ذات المعاني أو الملاحظات المختلفة
+   // في لوحة المدير: اعتبر الكلمة مكررة إذا تطابقت بياناتها حتى لو أضافها طلاب مختلفون.
+   // لا نحذف أي سجل من قاعدة البيانات؛ هذا التغيير للعرض فقط.
    const key=JSON.stringify([
-    w.user_id||"",String(w.word||"").trim().normalize("NFC"),
+    String(w.word||"").trim().normalize("NFC"),
     String(w.meaning||"").trim().normalize("NFC"),
     String(w.pronunciation||"").trim().normalize("NFC"),
     String(w.notes||"").trim().normalize("NFC")
