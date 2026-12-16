@@ -3,7 +3,7 @@
  const URL="https://wbqaxcubbwtcilxcmaot.supabase.co";
  const KEY="sb_publishable_qeWHcGGmNaXfy_GzPOY2QQ_kXhh96MV";
  const db=window.supabase.createClient(URL,KEY);
- let user=null,admin=false,editing=null;
+ let user=null,admin=false,editing=null,editingUserId=null;
  const el=id=>document.getElementById(id);
  const err=e=>e&&e.message?e.message:"حدث خطأ. حاول مرة أخرى.";
  function message(id,text,bad){el(id).textContent=text||"";el(id).style.color=bad?"#ff7b72":"#58a6ff";}
@@ -35,11 +35,11 @@
  el("refresh-personal-words").addEventListener("click",loadMine);
  el("personal-word-form").addEventListener("submit",async e=>{
   e.preventDefault();if(!user)return message("personal-word-message","سجّل الدخول أولاً.",true);
-  const row={user_id:user.id,word:el("personal-word").value.trim(),meaning:el("personal-meaning").value.trim(),pronunciation:el("personal-pronunciation").value.trim()||null,notes:el("personal-notes").value.trim()||null,updated_at:new Date().toISOString()};
+  const row={user_id:editing?editingUserId:user.id,word:el("personal-word").value.trim(),meaning:el("personal-meaning").value.trim(),pronunciation:el("personal-pronunciation").value.trim()||null,notes:el("personal-notes").value.trim()||null,updated_at:new Date().toISOString()};
   if(!row.word||!row.meaning)return message("personal-word-message","الكلمة والمعنى مطلوبان.",true);
   const r=editing?await db.from("personal_words").update(row).eq("id",editing):await db.from("personal_words").insert(row);
   if(r.error)return message("personal-word-message",err(r.error),true);
-  el("personal-word-form").reset();editing=null;el("personal-word-form").querySelector('button[type="submit"]').textContent="حفظ الكلمة";
+  el("personal-word-form").reset();editing=null;editingUserId=null;el("personal-word-form").querySelector('button[type="submit"]').textContent="حفظ الكلمة";
   message("personal-word-message","تم حفظ الكلمة بنجاح. ستجدها في قسم «كلماتي المحفوظة» أعلاه.");await loadMine();if(admin)await loadAll();el("personal-words-list").scrollIntoView({behavior:"smooth",block:"start"});
  });
  function card(w,all){
@@ -52,7 +52,7 @@
   const actions=document.createElement("div");actions.className="personal-word-actions";
   if(!all||admin){
    const edit=document.createElement("button");edit.textContent="تعديل";edit.onclick=()=>{
-    editing=w.id;el("personal-word").value=w.word;el("personal-meaning").value=w.meaning;el("personal-pronunciation").value=w.pronunciation||"";el("personal-notes").value=w.notes||"";
+    editing=w.id;editingUserId=w.user_id;el("personal-word").value=w.word;el("personal-meaning").value=w.meaning;el("personal-pronunciation").value=w.pronunciation||"";el("personal-notes").value=w.notes||"";
     el("personal-word-form").querySelector('button[type="submit"]').textContent="حفظ التعديلات";el("personal-word").focus();
    };
    const del=document.createElement("button");del.textContent="حذف";del.className="delete-word";del.onclick=async()=>{
