@@ -50,7 +50,7 @@
   if(w.notes){const n=document.createElement("p");n.textContent="ملاحظات: "+w.notes;c.append(n);}
   if(all){const o=document.createElement("small");o.textContent="معرّف الطالب: "+w.user_id;c.append(o);}
   const actions=document.createElement("div");actions.className="personal-word-actions";
-  if(!all||w.user_id===user.id){
+  if(!all||admin){
    const edit=document.createElement("button");edit.textContent="تعديل";edit.onclick=()=>{
     editing=w.id;el("personal-word").value=w.word;el("personal-meaning").value=w.meaning;el("personal-pronunciation").value=w.pronunciation||"";el("personal-notes").value=w.notes||"";
     el("personal-word-form").querySelector('button[type="submit"]').textContent="حفظ التعديلات";el("personal-word").focus();
