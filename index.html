@@ -6,20 +6,17 @@
     <title>Akademiya Ezidi - 𐺏𐺦𐺢𐺨𐺢𐺀 𐺏𐺌𐺡𐺀𐺢𐺩 𐺩𐺏𐺨𐺋𐺨</title>
     <link rel="stylesheet" href="style.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3516282666099519" crossorigin="anonymous"></script>
-    
     <style>
         @font-face {
             font-family: 'YezidiFont';
             src: url('Yazidinummer-Regular.ttf') format('truetype');
         }
-
         .yezidi-num {
             font-family: 'YezidiFont', sans-serif !important;
         }
     </style>
 </head>
 <body>
-
     <div class="app-bar">
         <div class="app-bar-right">
             <span class="menu-icon">☰</span>
@@ -27,9 +24,7 @@
         </div>
         <div class="lang-selector">🌐 𐺩𐺏𐺨𐺋𐺨 ▾</div>
     </div>
-
     <div class="container">
-        
         <div id="levels-section" class="section active">
             <header class="main-header">
                 <div class="header-logo-right">
@@ -44,7 +39,6 @@
                     <img src="images/images.jpeg" alt="Flag">
                 </div>
             </header>
-
             <div class="section-title-container">
                 <span class="title-icon">📚</span>
                 <div class="title-text">
@@ -52,9 +46,7 @@
                     <p>𐺀𐺑𐺄𐺩 𐺊𐺤𐺦 𐺱𐺀 𐺏𐺌𐺡𐺀𐺢𐺨 𐺧𐺌𐺠𐺁𐺌𐺐𐺩𐺍𐺦</p>
                 </div>
             </div>
-
             <div class="grid-levels">
-                <!-- بطاقة الأرقام الأيزيدية الجديدة -->
                 <div class="level-card" onclick="goToNumbers()" style="border-color: #ec4899;">
                     <div class="level-badge yezidi-num" style="background-color: #ec4899; font-size: 20px;">1</div>
                     <div class="level-info">
@@ -62,96 +54,33 @@
                         <span class="level-subtitle">الأرقام وشكلها بـ 𐺩𐺏𐺨𐺋𐺨</span>
                     </div>
                 </div>
-
-                <div class="level-card" onclick="startLevel('A1')">
-                    <div class="level-badge a1 yezidi-num">A1</div>
-                    <div class="level-info">
-                        <span class="level-title">𐺋𐺦𐺑𐺄𐺂𐺩𐺞</span>
-                        <span class="level-subtitle"> 𐺑𐺨𐺍𐺝𐺀 𐺣𐺣 𐺂𐺦𐺨𐺛𐺩𐺢 𐺁𐺌𐺢𐺟𐺦𐺧𐺨𐺢 </span>
-                    </div>
-                </div>
-                <div class="level-card" onclick="startLevel('A2')">
-                    <div class="level-badge a2 yezidi-num">A2</div>
-                    <div class="level-info">
-                        <span class="level-title">𐺋𐺦𐺑𐺄𐺂𐺩𐺝𐺀 𐺂𐺩𐺒𐺝𐺦𐺄𐺨</span>
-                        <span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">A2</span></span>
-                    </div>
-                </div>
-                <div class="level-card" onclick="startLevel('B1')">
-                    <div class="level-badge b1 yezidi-num">B1</div>
-                    <div class="level-info">
-                        <span class="level-title">𐺢𐺩𐺛𐺩</span>
-                        <span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">B1</span></span>
-                    </div>
-                </div>
-                <div class="level-card" onclick="startLevel('B2')">
-                    <div class="level-badge b2 yezidi-num">B2</div>
-                    <div class="level-info">
-                        <span class="level-title">𐺢𐺩𐺛𐺀 𐺂𐺩𐺒𐺝𐺦𐺄𐺨</span>
-                        <span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">B2</span></span>
-                    </div>
-                </div>
-                <div class="level-card" onclick="startLevel('C1')">
-                    <div class="level-badge c1 yezidi-num">C1</div>
-                    <div class="level-info">
-                        <span class="level-title">𐺂𐺩𐺒𐺝𐺦𐺄𐺨</span>
-                        <span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">C1</span></span>
-                    </div>
-                </div>
-                <div class="level-card" onclick="startLevel('C2')">
-                    <div class="level-badge c2 yezidi-num">C2</div>
-                    <div class="level-info">
-                        <span class="level-title">𐺆𐺌𐺧𐺩 𐺧𐺦𐺍𐺩 𐺁𐺌𐺠𐺌𐺢𐺋</span>
-                        <span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">C2</span></span>
-                    </div>
-                </div>
+                <div class="level-card" onclick="startLevel('A1')"><div class="level-badge a1 yezidi-num">A1</div><div class="level-info"><span class="level-title">𐺋𐺦𐺑𐺄𐺂𐺩𐺞</span><span class="level-subtitle"> 𐺑𐺨𐺍𐺝𐺀 𐺣𐺣 𐺂𐺦𐺨𐺛𐺩𐺢 𐺁𐺌𐺢𐺟𐺦𐺧𐺨𐺢 </span></div></div>
+                <div class="level-card" onclick="startLevel('A2')"><div class="level-badge a2 yezidi-num">A2</div><div class="level-info"><span class="level-title">𐺋𐺦𐺑𐺄𐺂𐺩𐺝𐺀 𐺂𐺩𐺒𐺝𐺦𐺄𐺨</span><span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">A2</span></span></div></div>
+                <div class="level-card" onclick="startLevel('B1')"><div class="level-badge b1 yezidi-num">B1</div><div class="level-info"><span class="level-title">𐺢𐺩𐺛𐺩</span><span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">B1</span></span></div></div>
+                <div class="level-card" onclick="startLevel('B2')"><div class="level-badge b2 yezidi-num">B2</div><div class="level-info"><span class="level-title">𐺢𐺩𐺛𐺀 𐺂𐺩𐺒𐺝𐺦𐺄𐺨</span><span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">B2</span></span></div></div>
+                <div class="level-card" onclick="startLevel('C1')"><div class="level-badge c1 yezidi-num">C1</div><div class="level-info"><span class="level-title">𐺂𐺩𐺒𐺝𐺦𐺄𐺨</span><span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">C1</span></span></div></div>
+                <div class="level-card" onclick="startLevel('C2')"><div class="level-badge c2 yezidi-num">C2</div><div class="level-info"><span class="level-title">𐺆𐺌𐺧𐺩 𐺧𐺦𐺍𐺩 𐺁𐺌𐺠𐺌𐺢𐺋</span><span class="level-subtitle"> 𐺂𐺦𐺨𐺛𐺩𐺢 𐺀𐺑𐺄𐺩 <span class="yezidi-num">C2</span></span></div></div>
             </div>
         </div>
-
-        <!-- قسم عرض الأرقام الأيزيدية الجديد -->
         <div id="numbers-section" class="section">
-            <div class="content-header">
-                <button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button>
-                <h2>تعلّم الأرقام الأيزيدية</h2>
-                <p>قائمة الأرقام بالخط الأيزيدي مع المعنى والتلفظ:</p>
-            </div>
+            <div class="content-header"><button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button><h2>تعلّم الأرقام الأيزيدية</h2><p>قائمة الأرقام بالخط الأيزيدي مع المعنى والتلفظ:</p></div>
             <div class="grid-container" id="numbers-grid"></div>
         </div>
-
         <div id="letters-section" class="section">
-            <div class="content-header">
-                <button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button>
-                <h2 id="current-level-title">تعلّم الحروف</h2>
-                <p>اضغط على الحرف للاستماع إلى النطق الصحيح:</p>
-            </div>
+            <div class="content-header"><button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button><h2 id="current-level-title">تعلّم الحروف</h2><p>اضغط على الحرف للاستماع إلى النطق الصحيح:</p></div>
             <div class="grid-container" id="letters-grid"></div>
             <button class="btn btn-next" onclick="goToWords()">الانتقال إلى الكلمات للمستوى الحالي ←</button>
         </div>
-
         <div id="words-section" class="section">
-            <div class="content-header">
-                <button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button>
-                <h2 id="current-words-title">تعلّم الكلمات</h2>
-                <p>اضغط على الكلمة للاستماع إلى نطقها وترجمتها:</p>
-            </div>
+            <div class="content-header"><button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button><h2 id="current-words-title">تعلّم الكلمات</h2><p>اضغط على الكلمة للاستماع إلى نطقها وترجمتها:</p></div>
             <div class="grid-container" id="words-grid"></div>
             <button class="btn btn-next" onclick="goToQuiz()">الانتقال إلى اختبار هذا المستوى ←</button>
         </div>
-
         <div id="quiz-section" class="section">
-            <div class="content-header">
-                <button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button>
-                <h2 id="current-quiz-title">الاختبار</h2>
-            </div>
-            <div class="quiz-container">
-                <p id="quiz-question" style="font-size: 20px; font-weight: bold; color: #e2e8f0;"></p>
-                <div id="quiz-word" class="yezidi-text" style="font-size: 48px; margin: 25px 0; color: #fff;"></div>
-                <div class="options-grid" id="quiz-options"></div>
-            </div>
+            <div class="content-header"><button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button><h2 id="current-quiz-title">الاختبار</h2></div>
+            <div class="quiz-container"><p id="quiz-question" style="font-size: 20px; font-weight: bold; color: #e2e8f0;"></p><div id="quiz-word" class="yezidi-text" style="font-size: 48px; margin: 25px 0; color: #fff;"></div><div class="options-grid" id="quiz-options"></div></div>
             <div id="quiz-result" style="margin-top: 20px; font-size: 18px; font-weight: bold;"></div>
         </div>
-
-
         <section id="account-section" class="section account-section">
           <div class="content-header"><button class="back-btn" onclick="goToLevels()">🡪 القائمة الرئيسية</button><h2>حساب الطالب والقاموس الشخصي</h2><p>سجّل الدخول لحفظ كلماتك الخاصة.</p></div>
           <div id="account-auth" class="account-card">
@@ -164,7 +93,8 @@
           </div>
           <div id="account-workspace" hidden>
             <div class="account-card account-userbar"><span id="account-user-label"></span><button class="btn account-secondary" id="account-logout-btn" type="button">تسجيل الخروج</button></div>
-            <div class="account-card saved-words-card"><div class="saved-words-heading"><div><h3>📚 كلماتي المحفوظة</h3><p id="personal-words-count" class="saved-words-count">جارٍ تحميل كلماتك...</p></div><button class="btn account-secondary" id="refresh-personal-words" type="button">تحديث القائمة ↻</button></div><div id="personal-words-list" class="personal-words-list" aria-live="polite"></div></div>
+
+            <!-- نموذج إضافة الكلمة يظهر أولاً -->
             <div class="account-card"><h3>أضف كلمة إلى قاموسك الشخصي</h3>
               <form id="personal-word-form">
                 <label for="personal-word">الكلمة الإيزيدية</label><input id="personal-word" required maxlength="160">
@@ -174,17 +104,17 @@
                 <button class="btn" type="submit">حفظ الكلمة</button>
               </form><p id="personal-word-message" class="account-message" role="status"></p>
             </div>
-            
+
+            <!-- كلمات الطالب المحفوظة تظهر تحت نموذج الإضافة -->
+            <div class="account-card saved-words-card"><div class="saved-words-heading"><div><h3>📚 كلماتي المحفوظة</h3><p id="personal-words-count" class="saved-words-count">جارٍ تحميل كلماتك...</p></div><button class="btn account-secondary" id="refresh-personal-words" type="button">تحديث القائمة ↻</button></div><div id="personal-words-list" class="personal-words-list" aria-live="polite"></div></div>
+
             <div id="admin-words-panel" class="account-card" hidden><h3>لوحة المطوّر — كلمات جميع الطلاب</h3><p>هذه القائمة تظهر لحساب المدير فقط.</p><div id="admin-words-list" class="personal-words-list"></div></div>
           </div>
         </section>
     </div>
-
     <div class="bottom-nav">
         <button class="nav-item" id="nav-account" onclick="openAccountSection()">👤 حسابي</button>
-        <button class="nav-item active" id="nav-home" onclick="goToLevels()">
-            <span class="nav-icon">🏠</span> 𐺡𐺀𐺠
-        </button>
+        <button class="nav-item active" id="nav-home" onclick="goToLevels()"><span class="nav-icon">🏠</span> 𐺡𐺀𐺠</button>
         <button class="nav-item yezidi-num" onclick="startLevel('A1')">A1</button>
         <button class="nav-item yezidi-num" onclick="startLevel('A2')">A2</button>
         <button class="nav-item yezidi-num" onclick="startLevel('B1')">B1</button>
@@ -192,7 +122,6 @@
         <button class="nav-item yezidi-num" onclick="startLevel('C1')">C1</button>
         <button class="nav-item yezidi-num" onclick="startLevel('C2')">C2</button>
     </div>
-
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="account.css">
