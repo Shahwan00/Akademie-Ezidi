@@ -40,7 +40,7 @@
   const r=editing?await db.from("personal_words").update(row).eq("id",editing):await db.from("personal_words").insert(row);
   if(r.error)return message("personal-word-message",err(r.error),true);
   el("personal-word-form").reset();editing=null;editingUserId=null;el("personal-word-form").querySelector('button[type="submit"]').textContent="حفظ الكلمة";
-  message("personal-word-message","تم حفظ الكلمة بنجاح. ستجدها في قسم «كلماتي المحفوظة» أعلاه.");await loadMine();if(admin)await loadAll();el("personal-words-list").scrollIntoView({behavior:"smooth",block:"start"});
+  message("personal-word-message","تم حفظ الكلمة بنجاح. ستجدها في قسم «كلماتي المحفوظة» أسفل النموذج.");await loadMine();if(admin)await loadAll();el("personal-words-list").scrollIntoView({behavior:"smooth",block:"start"});
  });
  function card(w,all){
   const c=document.createElement("article");c.className="personal-word-item";
@@ -66,12 +66,11 @@
   const list=el("personal-words-list"),count=el("personal-words-count");list.replaceChildren();count.textContent="جارٍ تحميل كلماتك...";
   let r=await db.from("personal_words").select("id,user_id,word,meaning,pronunciation,notes,created_at").eq("user_id",user.id).order("created_at",{ascending:false});
   if(r.error){
-   // Fallback in case this project table does not contain created_at.
    r=await db.from("personal_words").select("id,user_id,word,meaning,pronunciation,notes").eq("user_id",user.id);
   }
   if(r.error){count.textContent="تعذّر تحميل الكلمات";list.textContent="خطأ في عرض الكلمات: "+err(r.error);return;}
   count.textContent="عدد الكلمات المحفوظة: "+r.data.length;
-  if(!r.data.length){list.textContent="لا توجد كلمات محفوظة حتى الآن. أضف كلمة من نموذج الإضافة أدناه.";return;}
+  if(!r.data.length){list.textContent="لا توجد كلمات محفوظة حتى الآن. أضف كلمة من نموذج الإضافة أعلاه.";return;}
   r.data.forEach(w=>list.append(card(w,false)));
  }
  async function loadAll(){
