@@ -1,0 +1,10 @@
+/* Account and private dictionary */
+.account-section{text-align:right}.account-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px;margin:14px 0;text-align:right}
+.account-card h3{color:#fff;margin:0 0 12px}.account-card label{display:block;color:#c9d1d9;margin:12px 0 5px;font-size:13px}
+.account-card input,.account-card textarea{width:100%;box-sizing:border-box;padding:11px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#fff;font:inherit;direction:auto}
+.account-actions{display:flex;flex-wrap:wrap;gap:8px}.account-secondary{background:#30363d}.account-message{min-height:20px;color:#58a6ff;font-size:13px}
+.account-userbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.personal-words-list{display:grid;gap:10px}
+.personal-word-item{border:1px solid #30363d;border-radius:9px;padding:12px;background:#0d1117}.personal-word-item strong{display:block;color:#58a6ff;font-size:22px;font-family:'YezidiFont','Noto Serif Yezidi',sans-serif}
+.personal-word-item p{margin:5px 0;color:#c9d1d9;overflow-wrap:anywhere}.personal-word-item small{color:#8b949e}
+.personal-word-actions{display:flex;gap:8px;margin-top:8px}.personal-word-actions button{border:0;border-radius:6px;padding:7px 12px;color:#fff;background:#30363d;font:inherit}
+.personal-word-actions .delete-word{background:#8b2635}[hidden]{display:none!important}
