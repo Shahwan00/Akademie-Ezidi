@@ -63,6 +63,20 @@
   }
   return c;
  }
+ function removeExactDuplicates(rows){
+  const seen=new Set();
+  return rows.filter(w=>{
+   // إخفاء النسخ المتطابقة فقط، مع إبقاء الكلمات المتشابهة ذات المعاني أو الملاحظات المختلفة
+   const key=JSON.stringify([
+    w.user_id||"",String(w.word||"").trim().normalize("NFC"),
+    String(w.meaning||"").trim().normalize("NFC"),
+    String(w.pronunciation||"").trim().normalize("NFC"),
+    String(w.notes||"").trim().normalize("NFC")
+   ]);
+   if(seen.has(key))return false;
+   seen.add(key);return true;
+  });
+ }
  async function loadMine(){
   const list=el("personal-words-list"),count=el("personal-words-count");list.replaceChildren();count.textContent="جارٍ تحميل كلماتك...";
   let r=await db.from("personal_words").select("id,user_id,word,meaning,pronunciation,notes,created_at").eq("user_id",user.id).order("created_at",{ascending:false});
@@ -77,7 +91,10 @@
  async function loadAll(){
   const list=el("admin-words-list");list.replaceChildren();
   const r=await db.from("personal_words").select("id,user_id,word,meaning,pronunciation,notes,created_at").order("created_at",{ascending:false});
-  if(r.error){list.textContent=err(r.error);return;}if(!r.data.length){list.textContent="لم يضف الطلاب كلمات حتى الآن.";return;}r.data.forEach(w=>list.append(card(w,true)));
+  if(r.error){list.textContent=err(r.error);return;}
+  const uniqueRows=removeExactDuplicates(r.data);
+  if(!uniqueRows.length){list.textContent="لم يضف الطلاب كلمات حتى الآن.";return;}
+  uniqueRows.forEach(w=>list.append(card(w,true)));
  }
  db.auth.onAuthStateChange((_event,session)=>{render(session?session.user:null);});
  document.addEventListener("DOMContentLoaded",refresh);
