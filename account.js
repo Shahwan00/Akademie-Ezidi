@@ -16,8 +16,9 @@
  async function render(u){
   user=u;el("account-auth").hidden=!!u;el("account-workspace").hidden=!u;if(!u)return;
   el("account-user-label").textContent="تم تسجيل الدخول: "+u.email;
-  const r=await db.from("user_roles").select("role").eq("user_id",u.id).maybeSingle();
-  admin=!r.error&&r.data&&r.data.role==="admin";el("admin-words-panel").hidden=!admin;
+  // تحقق من صلاحية المدير عبر دالة آمنة بدلاً من قراءة جدول user_roles مباشرة
+  const r=await db.rpc("is_admin");
+  admin=!r.error&&r.data===true;el("admin-words-panel").hidden=!admin;
   await loadMine();if(admin)await loadAll();
  }
  el("account-auth-form").addEventListener("submit",async e=>{
