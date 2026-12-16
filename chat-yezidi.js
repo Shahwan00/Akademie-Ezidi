@@ -1,0 +1,24 @@
+(function(){
+const SUPABASE_URL="https://wbqaxcubbwtcilxcmaot.supabase.co";
+const SUPABASE_KEY="sb_publishable_qeWHcGGmNaXfy_GzPOY2QQ_kXhh96MV";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);let user=null,busy=false;
+const YEZIDI=/[\u{10E80}-\u{10EBF}]/u;
+const ALLOWED=/^[\u{10E80}-\u{10EBF}\s\p{P}\p{N}]+$/u;
+function isYezidiOnly(s){return YEZIDI.test(s)&&ALLOWED.test(s.trim());}
+function status(id,msg,error=false){$(id).textContent=msg;$(id).style.color=error?"#ff7b72":"#8fbce8";}
+function show(id,on){$(id).hidden=!on;}
+function addBubble(role,content){const d=document.createElement("div");d.className="bubble "+role;const label=document.createElement("span");label.className="role";label.textContent=role==="user"?"أنت":"Chat Yezidi";const body=document.createElement("div");body.textContent=content;d.append(label,body);$("messages").append(d);$("messages").scrollTop=$("messages").scrollHeight;}
+async function boot(){const {data,error}=await db.auth.getSession();if(error)status("login-status",error.message,true);await setUser(data.session?.user||null);}
+async function setUser(u){user=u;show("login-panel",!u);show("chat-panel",!!u);show("dictionary-panel",!!u);if(!u)return;$("whoami").textContent=u.email;await loadHistory();await loadDictionary();}
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)return status("login-status",error.message,true);await setUser(data.user);});
+$("logout").addEventListener("click",async()=>{await db.auth.signOut();$("messages").replaceChildren();await setUser(null);});
+db.auth.onAuthStateChange((_event,session)=>{setUser(session?.user||null);});
+async function saveMessage(role,content){const {error}=await db.from("yezidi_chat_messages").insert({user_id:user.id,role,content});if(error)throw error;}
+async function loadHistory(){const box=$("messages");box.replaceChildren();const {data,error}=await db.from("yezidi_chat_messages").select("role,content,created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(150);if(error){status("chat-status","يجب إعداد جداول Chat Yezidi أولاً. نفّذ ملف supabase-chat-yezidi.sql في Supabase SQL Editor.",true);return;}for(const m of data)addBubble(m.role,m.content);}
+async function loadDictionary(){const box=$("dictionary-list");box.replaceChildren();const {data,error}=await db.from("yezidi_dictionary").select("id,yezidi_word,meaning_yezidi").order("created_at",{ascending:false}).limit(300);if(error){box.textContent="نفّذ ملف supabase-chat-yezidi.sql لإعداد القاموس.";return;}for(const w of data){const d=document.createElement("div");d.className="dictionary-item";const a=document.createElement("strong");a.textContent=w.yezidi_word;const b=document.createElement("p");b.textContent=w.meaning_yezidi;d.append(a,b);box.append(d);}if(!data.length)box.textContent="القاموس فارغ حالياً. أضف أول كلمة أعلاه.";}
+function answerFromDictionary(question,rows){const q=question.normalize("NFC");const matches=rows.filter(w=>q.includes(w.yezidi_word.normalize("NFC"))||w.yezidi_word.normalize("NFC").includes(q)).slice(0,5);if(matches.length)return "𐺩𐺏𐺨𐺋𐺨\n\n"+matches.map(w=>w.yezidi_word+"\n"+w.meaning_yezidi).join("\n\n");return "لم أجد هذه الكلمة في قاموس Chat Yezidi بعد. أضف الكلمة وشرحها في قسم القاموس، ثم اسألني عنها مرة أخرى.";}
+$("chat-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const q=$("question").value.trim();if(!isYezidiOnly(q))return status("chat-status","الرجاء الكتابة باللغة الإيزيدية وبالخط الإيزيدي 𐺩𐺏𐺨𐺋𐺨 فقط.",true);busy=true;const btn=$("chat-form").querySelector("button");btn.disabled=true;$("question").value="";addBubble("user",q);try{await saveMessage("user",q);const {data,error}=await db.from("yezidi_dictionary").select("yezidi_word,meaning_yezidi").limit(1000);if(error)throw error;const answer=answerFromDictionary(q,data||[]);addBubble("assistant",answer);await saveMessage("assistant",answer);status("chat-status","تم حفظ المحادثة في حسابك.");}catch(err){status("chat-status","تعذّر حفظ الرسالة. تأكد من إعداد قاعدة البيانات: "+err.message,true);}finally{busy=false;btn.disabled=false;}});
+$("word-form").addEventListener("submit",async e=>{e.preventDefault();const word=$("new-word").value.trim(),meaning=$("new-meaning").value.trim();if(!isYezidiOnly(word)||!isYezidiOnly(meaning))return status("word-status","اكتب الكلمة والشرح بالخط الإيزيدي فقط.",true);const {error}=await db.from("yezidi_dictionary").insert({yezidi_word:word,meaning_yezidi:meaning,created_by:user.id});if(error)return status("word-status",error.message,true);$("word-form").reset();status("word-status","تم حفظ الكلمة في القاموس المشترك لجميع الطلاب.");await loadDictionary();});
+document.addEventListener("DOMContentLoaded",boot);
+})();
