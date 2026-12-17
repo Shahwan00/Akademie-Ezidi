@@ -1,76 +1,31 @@
 (function(){
-const SUPABASE_URL="https://wbqaxcubbwtcilxcmaot.supabase.co";
-const SUPABASE_KEY="sb_publishable_qeWHcGGmNaXfy_GzPOY2QQ_kXhh96MV";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);let user=null,busy=false,conversation=[];
-const YEZIDI=/[\u{10E80}-\u{10EBF}]/u;
-const ALLOWED=/^[\u{10E80}-\u{10EBF}\s\p{P}\p{N}]+$/u;
-function isYezidiOnly(s){return YEZIDI.test(s)&&ALLOWED.test(s.trim());}
-function status(id,msg,error=false){$(id).textContent=msg;$(id).style.color=error?"#ff7b72":"#8fbce8";}
+const SUPABASE_URL="https://wbqaxcubbwtcilxcmaot.supabase.co",SUPABASE_KEY="sb_publishable_qeWHcGGmNaXfy_GzPOY2QQ_kXhh96MV";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+let user=null,busy=false,entries=[],chats=[],activeId=null;
+const storeKey=()=> "yezidi-chats-"+user.id;
+function persist(){localStorage.setItem(storeKey(),JSON.stringify(chats));}
+function status(id,msg,error=false){$(id).textContent=msg;$(id).style.color=error?"#ff7b72":"#d4b77a";}
 function show(id,on){$(id).hidden=!on;}
-function addBubble(role,content){if(role==="user"||role==="assistant")conversation.push({role,content});const d=document.createElement("div");d.className="bubble "+role;const label=document.createElement("span");label.className="role";label.textContent=role==="user"?"أنت":"Chat Yezidi";const body=document.createElement("div");body.textContent=content;d.append(label,body);$("messages").append(d);$("messages").scrollTop=$("messages").scrollHeight;}
-async function boot(){const {data,error}=await db.auth.getSession();if(error)status("login-status",error.message,true);await setUser(data.session?.user||null);}
-async function setUser(u){user=u;show("login-panel",!u);show("chat-panel",!!u);show("dictionary-panel",!!u);if(!u)return;$("whoami").textContent=u.email;await loadHistory();await loadDictionary();await loadKnowledge();}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function activeChat(){return chats.find(c=>c.id===activeId);}
+function renderList(){const box=$("chat-list");box.replaceChildren();for(const c of chats){const b=document.createElement("button");b.className="chat-item"+(c.id===activeId?" active":"");const s=document.createElement("span");s.textContent=c.title||"محادثة جديدة";b.append(s);b.addEventListener("click",()=>selectChat(c.id));const del=document.createElement("button");del.className="delete-chat";del.textContent="×";del.title="حذف المحادثة";del.addEventListener("click",e=>{e.stopPropagation();if(!confirm("هل تريد حذف هذه المحادثة؟"))return;chats=chats.filter(x=>x.id!==c.id);if(activeId===c.id)activeId=chats[0]?.id||null;persist();renderList();renderMessages();});b.append(del);box.append(b);}}
+function bubble(role,content){const d=document.createElement("div");d.className="bubble "+role;const r=document.createElement("span");r.className="role";r.textContent=role==="user"?"أنت":"Chat Yezidi";const t=document.createElement("div");t.textContent=content;d.append(r,t);$("messages").append(d);}
+function renderMessages(){const box=$("messages");box.replaceChildren();const c=activeChat();show("welcome",!c||!c.messages.length);if(c)for(const m of c.messages)bubble(m.role,m.content);box.scrollTop=box.scrollHeight;}
+function selectChat(id){activeId=id;renderList();renderMessages();$("sidebar").classList.remove("open");}
+function newChat(){const c={id:makeId(),title:"محادثة جديدة",messages:[]};chats.unshift(c);activeId=c.id;persist();renderList();renderMessages();$("question").focus();}
+async function loadKnowledge(){try{const r=await fetch("./chat-knowledge.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("تعذّر فتح ملف المعرفة");const j=await r.json();entries=Array.isArray(j.entries)?j.entries:[];}catch(e){entries=[];status("chat-status","تعذّر تحميل ملف المعرفة: "+e.message,true);}}
+function norm(s){return String(s||"").normalize("NFKC").toLocaleLowerCase().replace(/[؟?!.,،؛:()\[\]{}"'’]/g," ").replace(/\s+/g," ").trim();}
+function findAnswer(q){const n=norm(q);let best=null,score=0;for(const e of entries){let s=0;for(const p0 of (e.questions||[])){const p=norm(p0);if(!p)continue;if(n===p)s=Math.max(s,100);else if(n.includes(p)||p.includes(n))s=Math.max(s,65);else{const w=p.split(" ").filter(x=>x.length>1),m=w.filter(x=>n.includes(x)).length;if(w.length)s=Math.max(s,45*m/w.length);}}for(const k0 of (e.keywords||[])){const k=norm(k0);if(k.length>1&&n.includes(k))s+=15;}if(s>score){score=s;best=e;}}return score>=15&&best?.answer?.trim()?best.answer.trim():null;}
+async function saveToDatabase(role,content){if(!user)return;const {error}=await db.from("yezidi_chat_messages").insert({user_id:user.id,role,content});if(error)console.warn("Chat history sync:",error.message);}
+async function send(q){const c=activeChat();if(!c)return;c.messages.push({role:"user",content:q});if(c.messages.length===1)c.title=q.slice(0,34);persist();renderList();renderMessages();const answer=findAnswer(q)||"𐺀𐺝𐺀𐺋𐺩𐺡𐺨: لا توجد إجابة محفوظة لهذا السؤال في ملف المعرفة.";c.messages.push({role:"assistant",content:answer});persist();renderMessages();status("chat-status","الإجابة من ملف المعرفة فقط.");await saveToDatabase("user",q);await saveToDatabase("assistant",answer);}
+async function setUser(u){user=u;show("login-panel",!u);show("chat-panel",!!u);show("dictionary-panel",!!u);$("sidebar").style.display=u?"flex":"none";if(!u)return;$("whoami").textContent=u.email||"";try{chats=JSON.parse(localStorage.getItem(storeKey())||"[]");}catch{chats=[];}if(!chats.length)newChat();else{activeId=chats[0].id;renderList();renderMessages();}await loadKnowledge();await loadDictionary();}
+async function loadDictionary(){const box=$("dictionary-list");box.replaceChildren();const {data,error}=await db.from("yezidi_dictionary").select("id,yezidi_word,meaning_yezidi").order("created_at",{ascending:false}).limit(300);if(error){box.textContent=error.message;return;}for(const w of data||[]){const d=document.createElement("p");d.textContent=w.yezidi_word+" — "+w.meaning_yezidi;box.append(d);}}
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)return status("login-status",error.message,true);await setUser(data.user);});
-$("logout").addEventListener("click",async()=>{await db.auth.signOut();$("messages").replaceChildren();await setUser(null);});
-db.auth.onAuthStateChange((_event,session)=>{setUser(session?.user||null);});
-async function saveMessage(role,content){const {error}=await db.from("yezidi_chat_messages").insert({user_id:user.id,role,content});if(error)throw error;}
-async function loadHistory(){const box=$("messages");box.replaceChildren();conversation=[];const {data,error}=await db.from("yezidi_chat_messages").select("role,content,created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(150);if(error){status("chat-status","المحادثة تعمل، لكن تعذّر تحميل سجل الرسائل: "+error.message,true);return;}for(const m of data)addBubble(m.role,m.content);}
-async function loadDictionary(){const box=$("dictionary-list");box.replaceChildren();const {data,error}=await db.from("yezidi_dictionary").select("id,yezidi_word,meaning_yezidi").order("created_at",{ascending:false}).limit(300);if(error){box.textContent="خطأ في تحميل القاموس: "+error.message;return;}for(const w of data){const d=document.createElement("div");d.className="dictionary-item";const a=document.createElement("strong");a.textContent=w.yezidi_word;const b=document.createElement("p");b.textContent=w.meaning_yezidi;d.append(a,b);box.append(d);}if(!data.length)box.textContent="القاموس فارغ حالياً. أضف أول كلمة أعلاه.";}
-let knowledgeEntries=[];
-async function loadKnowledge(){
-  try{
-    const response=await fetch("./chat-knowledge.json?updated="+Date.now(),{cache:"no-store"});
-    if(!response.ok)throw new Error("تعذّر فتح ملف المعرفة.");
-    const file=await response.json();
-    knowledgeEntries=Array.isArray(file.entries)?file.entries:[];
-    return true;
-  }catch(error){knowledgeEntries=[];status("chat-status","تعذّر تحميل ملف الإجابات: "+error.message,true);return false;}
-}
-function normalizeText(value){
-  return String(value||"").toLocaleLowerCase().normalize("NFKC")
-    .replace(/[\u064B-\u065F\u0670]/g,"")
-    .replace(/[؟?!.,،؛:()\[\]{}"']/g," ")
-    .replace(/\s+/g," ").trim();
-}
-function answerFromFile(question){
-  const q=normalizeText(question);
-  if(!q)return null;
-  let best=null,bestScore=0;
-  for(const entry of knowledgeEntries){
-    const questions=Array.isArray(entry.questions)?entry.questions:[];
-    const keywords=Array.isArray(entry.keywords)?entry.keywords:[];
-    let score=0;
-    for(const phrase of questions){
-      const p=normalizeText(phrase);
-      if(!p)continue;
-      if(q===p){score=Math.max(score,100);continue;}
-      if(q.includes(p)||p.includes(q)){score=Math.max(score,60);continue;}
-      const words=p.split(" ").filter(w=>w.length>1);
-      const matched=words.filter(w=>q.includes(w)).length;
-      if(words.length)score=Math.max(score,40*matched/words.length);
-    }
-    for(const word of keywords){
-      const k=normalizeText(word);
-      if(k.length>1&&q.includes(k))score+=12;
-    }
-    if(score>bestScore){bestScore=score;best=entry;}
-  }
-  return bestScore>=12&&best&&typeof best.answer==="string"&&best.answer.trim()?best.answer.trim():null;
-}
-$("chat-form").addEventListener("submit",async e=>{
- e.preventDefault();if(busy)return;const q=$("question").value.trim();
- if(!q)return;
- busy=true;const btn=$("chat-form").querySelector("button");btn.disabled=true;$("question").value="";addBubble("user",q);
- try{
-   if(!knowledgeEntries.length)await loadKnowledge();
-   const answer=answerFromFile(q)||"لا توجد إجابة محفوظة لهذا السؤال في ملف المعرفة. أضف السؤال وإجابته إلى ملف chat-knowledge.json.";
-   addBubble("assistant",answer);
-   try{await saveMessage("user",q);await saveMessage("assistant",answer);status("chat-status","تمت الإجابة من ملف المعرفة فقط، وحُفظت المحادثة.");}
-   catch(saveError){status("chat-status","تمت الإجابة من الملف، لكن تعذّر حفظ سجل المحادثة: "+saveError.message,true);}
- }catch(err){status("chat-status","تعذّر قراءة ملف المعرفة: "+err.message,true);}
- finally{busy=false;btn.disabled=false;$("question").focus();}
-});
-$("word-form").addEventListener("submit",async e=>{e.preventDefault();const word=$("new-word").value.trim(),meaning=$("new-meaning").value.trim();if(!isYezidiOnly(word)||!isYezidiOnly(meaning))return status("word-status","اكتب الكلمة والشرح بالخط الإيزيدي فقط.",true);const {error}=await db.from("yezidi_dictionary").insert({yezidi_word:word,meaning_yezidi:meaning,created_by:user.id});if(error)return status("word-status",error.message,true);$("word-form").reset();status("word-status","تم حفظ الكلمة في القاموس المشترك لجميع الطلاب.");await loadDictionary();});
-document.addEventListener("DOMContentLoaded",boot);
+$("logout").addEventListener("click",async()=>{await db.auth.signOut();user=null;show("login-panel",true);show("chat-panel",false);show("dictionary-panel",false);});
+db.auth.onAuthStateChange((_event,session)=>{if(session?.user&&session.user.id!==user?.id)setUser(session.user);else if(!session?.user&&user)setUser(null);});
+$("new-chat").addEventListener("click",newChat);$("mobile-menu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("chat-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const q=$("question").value.trim();if(!q)return;busy=true;$("question").value="";$("question").disabled=true;$("chat-form").querySelector("button").disabled=true;try{if(!activeChat())newChat();await send(q);}finally{busy=false;$("question").disabled=false;$("chat-form").querySelector("button").disabled=false;$("question").focus();}});
+$("word-form").addEventListener("submit",async e=>{e.preventDefault();const word=$("new-word").value.trim(),meaning=$("new-meaning").value.trim(),re=/[\u{10E80}-\u{10EBF}]/u;if(!re.test(word)||!re.test(meaning))return status("word-status","اكتب بالخط الإيزيدي.",true);const {error}=await db.from("yezidi_dictionary").insert({yezidi_word:word,meaning_yezidi:meaning,created_by:user.id});if(error)return status("word-status",error.message,true);$("word-form").reset();status("word-status","تم حفظ الكلمة.");await loadDictionary();});
+$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chat-form").requestSubmit();}});
+(async()=>{const {data}=await db.auth.getSession();await setUser(data.session?.user||null);})();
 })();
