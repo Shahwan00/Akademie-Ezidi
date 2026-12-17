@@ -1,9 +1,29 @@
 <!DOCTYPE html>
-<html lang="und" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chat Yezidi</title><link rel="stylesheet" href="chat-yezidi.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><div class="app" id="app">
-<aside class="sidebar" id="sidebar"><div class="side-top"><div class="brand"><span class="brand-mark">𐺩</span><span>Chat Yezidi</span></div><button id="new-chat" class="new-chat">＋ محادثة جديدة</button></div><div class="side-label">محادثاتك</div><nav id="chat-list" class="chat-list"></nav><div class="side-bottom"><a href="index.html">← العودة إلى الأكاديمية</a><button id="logout" class="side-logout">تسجيل الخروج</button></div></aside>
-<main class="main"><header class="topbar"><button id="mobile-menu" class="icon-btn" aria-label="القائمة">☰</button><div class="top-title">Chat Yezidi <span>𐺩𐺏𐺨𐺋𐺨</span></div><span id="whoami" class="user-email"></span></header>
-<section id="login-panel" class="login-wrap"><div class="login-card"><div class="big-mark">𐺩𐺏𐺨𐺋𐺨</div><h1>مرحباً بك في Chat Yezidi</h1><p>سجّل الدخول للمتابعة وحفظ محادثاتك.</p><form id="login-form"><label>البريد الإلكتروني<input id="email" type="email" required autocomplete="username"></label><label>كلمة المرور<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">دخول</button></form><p id="login-status" class="status"></p></div></section>
-<section id="chat-panel" class="chat-area" hidden><div id="welcome" class="welcome"><div class="welcome-logo">𐺩𐺏𐺨𐺋𐺨</div><h1>بماذا يمكنني مساعدتك؟</h1><p>اسأل، وسأبحث عن الإجابة في ملف المعرفة الإيزيدي فقط.</p></div><div id="messages" class="messages" aria-live="polite"></div><form id="chat-form" class="composer"><textarea id="question" rows="1" placeholder="اكتب رسالتك هنا..." required></textarea><button class="send-btn" aria-label="إرسال">↑</button></form><p class="file-note" id="chat-status">الإجابات من ملف المعرفة فقط؛ لا يستخدم هذا الشات خدمة ذكاء اصطناعي مدفوعة.</p></section>
-<section id="dictionary-panel" class="dictionary-panel" hidden><details><summary>قاموس الكلمات الإيزيدية المشترك</summary><form id="word-form"><label>الكلمة الإيزيدية<input id="new-word" maxlength="120" required></label><label>شرحها بالإيزيدية<input id="new-meaning" maxlength="300" required></label><button class="primary">حفظ الكلمة</button></form><p id="word-status" class="status"></p><div id="dictionary-list"></div></details></section>
-</main></div><script src="chat-yezidi.js"></script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<title>Chat Yezidi — المساعد الإيزيدي</title>
+<link rel="stylesheet" href="chat-yezidi.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="sidebar" id="sidebar">
+  <div class="side-top">
+    <div class="brand"><span class="brand-mark">𐺩</span><span>Chat Yezidi</span></div>
+    <button id="new-chat" class="new-chat" type="button">＋ محادثة جديدة</button>
+  </div>
+  <div class="side-label">محادثاتك</div>
+  <nav id="chat-list" class="chat-list" aria-label="المحادثات السابقة"></nav>
+  <div class="side-bottom"><a href="index.html">← العودة إلى الأكاديمية</a><button id="logout" class="side-logout" type="button">تسجيل الخروج</button></div>
+</aside>
+<main class="main">
+  <header class="topbar"><button id="mobile-menu" class="icon-btn" type="button" aria-label="فتح القائمة">☰</button><div class="top-title">Chat Yezidi <span>𐺩𐺏𐺨𐺋𐺨</span></div><span id="whoami" class="user-email"></span></header>
+  <section id="login-panel" class="login-wrap"><div class="login-card"><div class="big-mark">𐺩𐺏𐺨𐺋𐺨</div><h1>مرحباً بك في Chat Yezidi</h1><p>سجّل الدخول للمتابعة وحفظ محادثاتك.</p><form id="login-form"><label>البريد الإلكتروني<input id="email" type="email" required autocomplete="username"></label><label>كلمة المرور<input id="password" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">دخول</button></form><p id="login-status" class="status"></p></div></section>
+  <section id="chat-panel" class="chat-area" hidden><div id="welcome" class="welcome"><div class="welcome-logo">𐺩𐺏𐺨𐺋𐺨</div><h1>بماذا يمكنني مساعدتك؟</h1><p>اكتب سؤالك، وسأبحث عن الإجابة في ملف المعرفة الإيزيدي فقط.</p></div><div id="messages" class="messages" aria-live="polite"></div><div class="composer-wrap"><form id="chat-form" class="composer"><textarea id="question" rows="1" placeholder="اكتب رسالتك هنا..." required></textarea><button class="send-btn" type="submit" aria-label="إرسال">↑</button></form><p class="file-note" id="chat-status">الإجابات من ملف المعرفة فقط؛ لا يستخدم هذا الشات خدمة ذكاء اصطناعي مدفوعة.</p></div></section>
+  <section id="dictionary-panel" class="dictionary-panel" hidden><details><summary>قاموس الكلمات الإيزيدية المشترك</summary><form id="word-form"><label>الكلمة الإيزيدية<input id="new-word" maxlength="120" required></label><label>شرحها بالإيزيدية<input id="new-meaning" maxlength="300" required></label><button class="primary" type="submit">حفظ الكلمة</button></form><p id="word-status" class="status"></p><div id="dictionary-list"></div></details></section>
+</main></div>
+<script src="chat-yezidi.js"></script>
+</body></html>
