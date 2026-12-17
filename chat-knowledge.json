@@ -966,6 +966,644 @@
         "𐺆𐺌𐺢𐺀𐺟"
       ],
       "answer": "𐺆𐺌𐺢𐺀𐺟"
+    },
+    {
+      "questions": [
+        "تسلم"
+      ],
+      "keywords": [],
+      "answer": "عفواً، يسعدني مساعدتك."
+    },
+    {
+      "questions": [
+        "وضح أكثر"
+      ],
+      "keywords": [],
+      "answer": "هل يمكنك كتابة سؤالك بطريقة أخرى؟"
+    },
+    {
+      "questions": [
+        "أعتذر",
+        "آسف"
+      ],
+      "keywords": [],
+      "answer": "لا بأس."
+    },
+    {
+      "questions": [
+        "كيف أتعلم اللغة الإيزيدية"
+      ],
+      "keywords": [],
+      "answer": "ابدأ بالحروف والكلمات اليومية، ثم تدرب على قراءة الجمل وكتابتها."
+    },
+    {
+      "questions": [
+        "رأس"
+      ],
+      "keywords": [],
+      "answer": "رأس"
+    },
+    {
+      "questions": [
+        "شعر"
+      ],
+      "keywords": [],
+      "answer": "شعر"
+    },
+    {
+      "questions": [
+        "وجه"
+      ],
+      "keywords": [],
+      "answer": "وجه"
+    },
+    {
+      "questions": [
+        "أنف"
+      ],
+      "keywords": [],
+      "answer": "أنف"
+    },
+    {
+      "questions": [
+        "فم"
+      ],
+      "keywords": [],
+      "answer": "فم"
+    },
+    {
+      "questions": [
+        "أذن"
+      ],
+      "keywords": [],
+      "answer": "أذن"
+    },
+    {
+      "questions": [
+        "يد"
+      ],
+      "keywords": [],
+      "answer": "يد"
+    },
+    {
+      "questions": [
+        "قدم"
+      ],
+      "keywords": [],
+      "answer": "قدم"
+    },
+    {
+      "questions": [
+        "قلب"
+      ],
+      "keywords": [],
+      "answer": "قلب"
+    },
+    {
+      "questions": [
+        "بيت"
+      ],
+      "keywords": [],
+      "answer": "بيت"
+    },
+    {
+      "questions": [
+        "باب"
+      ],
+      "keywords": [],
+      "answer": "باب"
+    },
+    {
+      "questions": [
+        "نافذة"
+      ],
+      "keywords": [],
+      "answer": "نافذة"
+    },
+    {
+      "questions": [
+        "شمس"
+      ],
+      "keywords": [],
+      "answer": "شمس"
+    },
+    {
+      "questions": [
+        "قمر"
+      ],
+      "keywords": [],
+      "answer": "قمر"
+    },
+    {
+      "questions": [
+        "نجمة"
+      ],
+      "keywords": [],
+      "answer": "نجمة"
+    },
+    {
+      "questions": [
+        "سماء"
+      ],
+      "keywords": [],
+      "answer": "سماء"
+    },
+    {
+      "questions": [
+        "أرض"
+      ],
+      "keywords": [],
+      "answer": "أرض"
+    },
+    {
+      "questions": [
+        "جبل"
+      ],
+      "keywords": [],
+      "answer": "جبل"
+    },
+    {
+      "questions": [
+        "نهر"
+      ],
+      "keywords": [],
+      "answer": "نهر"
+    },
+    {
+      "questions": [
+        "بحر"
+      ],
+      "keywords": [],
+      "answer": "بحر"
+    },
+    {
+      "questions": [
+        "شجرة"
+      ],
+      "keywords": [],
+      "answer": "شجرة"
+    },
+    {
+      "questions": [
+        "زهرة"
+      ],
+      "keywords": [],
+      "answer": "زهرة"
+    },
+    {
+      "questions": [
+        "نار"
+      ],
+      "keywords": [],
+      "answer": "نار"
+    },
+    {
+      "questions": [
+        "هواء"
+      ],
+      "keywords": [],
+      "answer": "هواء"
+    },
+    {
+      "questions": [
+        "تراب"
+      ],
+      "keywords": [],
+      "answer": "تراب"
+    },
+    {
+      "questions": [
+        "ملح"
+      ],
+      "keywords": [],
+      "answer": "ملح"
+    },
+    {
+      "questions": [
+        "سكر"
+      ],
+      "keywords": [],
+      "answer": "سكر"
+    },
+    {
+      "questions": [
+        "شاي"
+      ],
+      "keywords": [],
+      "answer": "شاي"
+    },
+    {
+      "questions": [
+        "قهوة"
+      ],
+      "keywords": [],
+      "answer": "قهوة"
+    },
+    {
+      "questions": [
+        "طعام"
+      ],
+      "keywords": [],
+      "answer": "طعام"
+    },
+    {
+      "questions": [
+        "لحم"
+      ],
+      "keywords": [],
+      "answer": "لحم"
+    },
+    {
+      "questions": [
+        "سمك"
+      ],
+      "keywords": [],
+      "answer": "سمك"
+    },
+    {
+      "questions": [
+        "بيض"
+      ],
+      "keywords": [],
+      "answer": "بيض"
+    },
+    {
+      "questions": [
+        "أرز"
+      ],
+      "keywords": [],
+      "answer": "أرز"
+    },
+    {
+      "questions": [
+        "طفل"
+      ],
+      "keywords": [],
+      "answer": "طفل"
+    },
+    {
+      "questions": [
+        "بنت"
+      ],
+      "keywords": [],
+      "answer": "بنت"
+    },
+    {
+      "questions": [
+        "أخ"
+      ],
+      "keywords": [],
+      "answer": "أخ"
+    },
+    {
+      "questions": [
+        "أخت"
+      ],
+      "keywords": [],
+      "answer": "أخت"
+    },
+    {
+      "questions": [
+        "جد"
+      ],
+      "keywords": [],
+      "answer": "جد"
+    },
+    {
+      "questions": [
+        "جدة"
+      ],
+      "keywords": [],
+      "answer": "جدة"
+    },
+    {
+      "questions": [
+        "رجل"
+      ],
+      "keywords": [],
+      "answer": "رجل"
+    },
+    {
+      "questions": [
+        "امرأة"
+      ],
+      "keywords": [],
+      "answer": "امرأة"
+    },
+    {
+      "questions": [
+        "صباح"
+      ],
+      "keywords": [],
+      "answer": "صباح"
+    },
+    {
+      "questions": [
+        "مساء"
+      ],
+      "keywords": [],
+      "answer": "مساء"
+    },
+    {
+      "questions": [
+        "اليوم"
+      ],
+      "keywords": [],
+      "answer": "اليوم"
+    },
+    {
+      "questions": [
+        "غدا"
+      ],
+      "keywords": [],
+      "answer": "غدا"
+    },
+    {
+      "questions": [
+        "أمس"
+      ],
+      "keywords": [],
+      "answer": "أمس"
+    },
+    {
+      "questions": [
+        "كبير"
+      ],
+      "keywords": [],
+      "answer": "كبير"
+    },
+    {
+      "questions": [
+        "صغير"
+      ],
+      "keywords": [],
+      "answer": "صغير"
+    },
+    {
+      "questions": [
+        "طويل"
+      ],
+      "keywords": [],
+      "answer": "طويل"
+    },
+    {
+      "questions": [
+        "قصير"
+      ],
+      "keywords": [],
+      "answer": "قصير"
+    },
+    {
+      "questions": [
+        "جديد"
+      ],
+      "keywords": [],
+      "answer": "جديد"
+    },
+    {
+      "questions": [
+        "قديم"
+      ],
+      "keywords": [],
+      "answer": "قديم"
+    },
+    {
+      "questions": [
+        "جميل"
+      ],
+      "keywords": [],
+      "answer": "جميل"
+    },
+    {
+      "questions": [
+        "سريع"
+      ],
+      "keywords": [],
+      "answer": "سريع"
+    },
+    {
+      "questions": [
+        "بطيء"
+      ],
+      "keywords": [],
+      "answer": "بطيء"
+    },
+    {
+      "questions": [
+        "أبيض"
+      ],
+      "keywords": [],
+      "answer": "أبيض"
+    },
+    {
+      "questions": [
+        "أسود"
+      ],
+      "keywords": [],
+      "answer": "أسود"
+    },
+    {
+      "questions": [
+        "أحمر"
+      ],
+      "keywords": [],
+      "answer": "أحمر"
+    },
+    {
+      "questions": [
+        "أخضر"
+      ],
+      "keywords": [],
+      "answer": "أخضر"
+    },
+    {
+      "questions": [
+        "أزرق"
+      ],
+      "keywords": [],
+      "answer": "أزرق"
+    },
+    {
+      "questions": [
+        "أصفر"
+      ],
+      "keywords": [],
+      "answer": "أصفر"
+    },
+    {
+      "questions": [
+        "واحد"
+      ],
+      "keywords": [],
+      "answer": "واحد"
+    },
+    {
+      "questions": [
+        "اثنان"
+      ],
+      "keywords": [],
+      "answer": "اثنان"
+    },
+    {
+      "questions": [
+        "ثلاثة"
+      ],
+      "keywords": [],
+      "answer": "ثلاثة"
+    },
+    {
+      "questions": [
+        "أربعة"
+      ],
+      "keywords": [],
+      "answer": "أربعة"
+    },
+    {
+      "questions": [
+        "خمسة"
+      ],
+      "keywords": [],
+      "answer": "خمسة"
+    },
+    {
+      "questions": [
+        "ستة"
+      ],
+      "keywords": [],
+      "answer": "ستة"
+    },
+    {
+      "questions": [
+        "سبعة"
+      ],
+      "keywords": [],
+      "answer": "سبعة"
+    },
+    {
+      "questions": [
+        "ثمانية"
+      ],
+      "keywords": [],
+      "answer": "ثمانية"
+    },
+    {
+      "questions": [
+        "تسعة"
+      ],
+      "keywords": [],
+      "answer": "تسعة"
+    },
+    {
+      "questions": [
+        "عشرة"
+      ],
+      "keywords": [],
+      "answer": "عشرة"
+    },
+    {
+      "questions": [
+        "أكل"
+      ],
+      "keywords": [],
+      "answer": "أكل"
+    },
+    {
+      "questions": [
+        "شرب"
+      ],
+      "keywords": [],
+      "answer": "شرب"
+    },
+    {
+      "questions": [
+        "ذهب"
+      ],
+      "keywords": [],
+      "answer": "ذهب"
+    },
+    {
+      "questions": [
+        "جاء"
+      ],
+      "keywords": [],
+      "answer": "جاء"
+    },
+    {
+      "questions": [
+        "جلس"
+      ],
+      "keywords": [],
+      "answer": "جلس"
+    },
+    {
+      "questions": [
+        "وقف"
+      ],
+      "keywords": [],
+      "answer": "وقف"
+    },
+    {
+      "questions": [
+        "نام"
+      ],
+      "keywords": [],
+      "answer": "نام"
+    },
+    {
+      "questions": [
+        "قرأ"
+      ],
+      "keywords": [],
+      "answer": "قرأ"
+    },
+    {
+      "questions": [
+        "كتب"
+      ],
+      "keywords": [],
+      "answer": "كتب"
+    },
+    {
+      "questions": [
+        "تكلم"
+      ],
+      "keywords": [],
+      "answer": "تكلم"
+    },
+    {
+      "questions": [
+        "سمع"
+      ],
+      "keywords": [],
+      "answer": "سمع"
+    },
+    {
+      "questions": [
+        "رأى"
+      ],
+      "keywords": [],
+      "answer": "رأى"
+    },
+    {
+      "questions": [
+        "أحب"
+      ],
+      "keywords": [],
+      "answer": "أحب"
+    },
+    {
+      "questions": [
+        "عمل"
+      ],
+      "keywords": [],
+      "answer": "عمل"
+    },
+    {
+      "questions": [
+        "تعلم"
+      ],
+      "keywords": [],
+      "answer": "تعلم"
     }
   ]
 }
